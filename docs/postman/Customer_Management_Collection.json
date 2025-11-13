@@ -1,0 +1,499 @@
+{
+    "info": {
+        "name": "Laravel Laundry API - Customer Management",
+        "description": "Complete Postman collection for customer management in Laravel Laundry Multi-Outlet API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "_postman_id": "customer-management-collection",
+        "version": {
+            "major": 1,
+            "minor": 0,
+            "patch": 0
+        }
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8000/api/v1",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "{{auth_token}}",
+            "type": "string"
+        },
+        {
+            "key": "outlet_id",
+            "value": "1",
+            "type": "string"
+        },
+        {
+            "key": "customer_id",
+            "value": "1",
+            "type": "string"
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{token}}",
+                "type": "string"
+            }
+        ]
+    },
+    "item": [
+        {
+            "name": "Authentication",
+            "item": [
+                {
+                    "name": "Login",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "if (pm.response.code === 200) {",
+                                    "    const response = pm.response.json();",
+                                    "    pm.collectionVariables.set('token', response.data.token);",
+                                    "    pm.collectionVariables.set('auth_token', response.data.token);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"owner@demo.com\",\n    \"password\": \"password\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/auth/login",
+                            "host": ["{{base_url}}"],
+                            "path": ["auth", "login"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get User Profile",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/auth/me",
+                            "host": ["{{base_url}}"],
+                            "path": ["auth", "me"]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Customers",
+            "item": [
+                {
+                    "name": "List Customers",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/outlets/{{outlet_id}}/customers?per_page=15&search=&is_active=true",
+                            "host": ["{{base_url}}"],
+                            "path": ["outlets", "{{outlet_id}}", "customers"],
+                            "query": [
+                                {
+                                    "key": "per_page",
+                                    "value": "15",
+                                    "description": "Number of items per page"
+                                },
+                                {
+                                    "key": "search",
+                                    "value": "",
+                                    "description": "Search by name, phone, or email"
+                                },
+                                {
+                                    "key": "is_active",
+                                    "value": "true",
+                                    "description": "Filter by active status"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Customer",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "if (pm.response.code === 201) {",
+                                    "    const response = pm.response.json();",
+                                    "    pm.collectionVariables.set('customer_id', response.data.id);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"John Doe\",\n    \"phone\": \"081234567890\",\n    \"email\": \"john.doe@example.com\",\n    \"address\": \"Jl. Merdeka No. 123, Jakarta\",\n    \"is_active\": true\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/outlets/{{outlet_id}}/customers",
+                            "host": ["{{base_url}}"],
+                            "path": ["outlets", "{{outlet_id}}", "customers"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Customer Details",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/outlets/{{outlet_id}}/customers/{{customer_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["outlets", "{{outlet_id}}", "customers", "{{customer_id}}"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Customer",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"John Doe Updated\",\n    \"phone\": \"081234567890\",\n    \"email\": \"john.doe.updated@example.com\",\n    \"address\": \"Jl. Merdeka No. 456, Jakarta\",\n    \"is_active\": true\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/outlets/{{outlet_id}}/customers/{{customer_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["outlets", "{{outlet_id}}", "customers", "{{customer_id}}"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Search Customers",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/outlets/{{outlet_id}}/customers?search=john&per_page=10",
+                            "host": ["{{base_url}}"],
+                            "path": ["outlets", "{{outlet_id}}", "customers"],
+                            "query": [
+                                {
+                                    "key": "search",
+                                    "value": "john",
+                                    "description": "Search by name, phone, or email"
+                                },
+                                {
+                                    "key": "per_page",
+                                    "value": "10"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Filter Active Customers",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/outlets/{{outlet_id}}/customers?is_active=true",
+                            "host": ["{{base_url}}"],
+                            "path": ["outlets", "{{outlet_id}}", "customers"],
+                            "query": [
+                                {
+                                    "key": "is_active",
+                                    "value": "true",
+                                    "description": "Filter by active status"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Filter Inactive Customers",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/outlets/{{outlet_id}}/customers?is_active=false",
+                            "host": ["{{base_url}}"],
+                            "path": ["outlets", "{{outlet_id}}", "customers"],
+                            "query": [
+                                {
+                                    "key": "is_active",
+                                    "value": "false",
+                                    "description": "Filter by inactive status"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Deactivate Customer",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"is_active\": false\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/outlets/{{outlet_id}}/customers/{{customer_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["outlets", "{{outlet_id}}", "customers", "{{customer_id}}"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete Customer",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/outlets/{{outlet_id}}/customers/{{customer_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["outlets", "{{outlet_id}}", "customers", "{{customer_id}}"]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Customer Orders",
+            "item": [
+                {
+                    "name": "Get Customer Orders",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/outlets/{{outlet_id}}/customers/{{customer_id}}/orders?per_page=15",
+                            "host": ["{{base_url}}"],
+                            "path": ["outlets", "{{outlet_id}}", "customers", "{{customer_id}}", "orders"],
+                            "query": [
+                                {
+                                    "key": "per_page",
+                                    "value": "15"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Filter Orders by Status",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/outlets/{{outlet_id}}/customers/{{customer_id}}/orders?status=ANTRIAN",
+                            "host": ["{{base_url}}"],
+                            "path": ["outlets", "{{outlet_id}}", "customers", "{{customer_id}}", "orders"],
+                            "query": [
+                                {
+                                    "key": "status",
+                                    "value": "ANTRIAN",
+                                    "description": "Filter by order status: ANTRIAN, PROSES, SIAP_DIAMBIL, SELESAI"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Filter Orders by Date Range",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/outlets/{{outlet_id}}/customers/{{customer_id}}/orders?from_date=2025-01-01&to_date=2025-12-31",
+                            "host": ["{{base_url}}"],
+                            "path": ["outlets", "{{outlet_id}}", "customers", "{{customer_id}}", "orders"],
+                            "query": [
+                                {
+                                    "key": "from_date",
+                                    "value": "2025-01-01",
+                                    "description": "Start date (YYYY-MM-DD)"
+                                },
+                                {
+                                    "key": "to_date",
+                                    "value": "2025-12-31",
+                                    "description": "End date (YYYY-MM-DD)"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Validation Examples",
+            "item": [
+                {
+                    "name": "Create Customer - Validation Error",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"\",\n    \"phone\": \"invalid-phone\",\n    \"email\": \"invalid-email\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/outlets/{{outlet_id}}/customers",
+                            "host": ["{{base_url}}"],
+                            "path": ["outlets", "{{outlet_id}}", "customers"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Duplicate Phone Number",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Another Customer\",\n    \"phone\": \"081234567890\",\n    \"email\": \"another@example.com\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/outlets/{{outlet_id}}/customers",
+                            "host": ["{{base_url}}"],
+                            "path": ["outlets", "{{outlet_id}}", "customers"]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,2106 @@
+{
+	"info": {
+		"_postman_id": "60e395f2-21e6-4dbc-838c-2bdefe841446",
+		"name": "Laundry API v1",
+		"description": "Comprehensive API collection for Laravel Laundry Multi-Outlet.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "3117985",
+		"_collection_link": "https://bold-satellite-2123.postman.co/workspace/New-Team-Workspace~82ebd54c-ab06-414e-a28c-44644a99c1b6/collection/3117985-60e395f2-21e6-4dbc-838c-2bdefe841446?action=share&source=collection_link&creator=3117985"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Owner Demo\",\n  \"email\": \"owner@jf.com\",\n  \"password\": \"password\",\n  \"password_confirmation\": \"password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Response has data.token', function () { pm.expect(json.data && json.data.token).to.be.a('string'); });",
+									"if (json.data && json.data.token) { pm.environment.set('token', json.data.token); }"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"owner@jf.com\",\n  \"password\": \"password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Me",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('token') });"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + pm.environment.get('token') });"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Outlets",
+			"item": [
+				{
+					"name": "List My Outlets",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Outlet",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 201', function () { pm.response.to.have.status(201); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Outlet Jago 1\",\n  \"address\": \"Jl. Palagan No. 1\",\n  \"phone\": \"081234567\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Pengeluaran",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 201', function () { pm.response.to.have.status(201); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Outlet Jago 1\",\n  \"address\": \"Jl. Palagan No. 1\",\n  \"phone\": \"081234567\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Show Outlet",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Outlet",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Outlet Jaya Laundry Updated\",\n  \"address\": \"Jl. Sudirman No. 2\",\n  \"phone\": \"08123456780\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Invite Employee",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"staff@example.com\",\n  \"role\": \"staff\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/invite",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"invite"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Invite Employee Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"staff@example.com\",\n  \"role\": \"staff\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/invite",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"invite"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Invite Employee Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"staff@example.com\",\n  \"role\": \"staff\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/invite",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"invite"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{token}}",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"name": "Payment Methods",
+			"item": [
+				{
+					"name": "List Payment Methods",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/payment-methods",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"payment-methods"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Payment Method",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 201', function () { pm.response.to.have.status(201); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });",
+									"if (json.data && json.data.id) { pm.environment.set('payment_method_id', json.data.id); }"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Cash\",\n  \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/payment-methods",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"payment-methods"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Payment Method",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Transfer Bank\",\n  \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/payment-methods/{{payment_method_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"payment-methods",
+								"{{payment_method_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Payment Method",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/payment-methods/{{payment_method_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"payment-methods",
+								"{{payment_method_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{token}}",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"name": "Master Catalog",
+			"item": [
+				{
+					"name": "Services: List",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/services?q=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"services"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Services: Create",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 201', function () { pm.response.to.have.status(201); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Cuci Kering\",\n  \"unit\": \"kg\",\n  \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/services",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"services"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Services: Update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Cuci Kering Express\",\n  \"unit\": \"kg\",\n  \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/services/{{service_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"services",
+								"{{service_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Variants: Create",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 201', function () { pm.response.to.have.status(201); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Reguler\",\n  \"price\": 7000,\n  \"min_qty\": 2,\n  \"tat_duration_hours\": 24,\n  \"service_id\":1,\n  \"unit\":\"kg\",\n  \"price_per_unit\":7000\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/services/{{service_id}}/variants",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"services",
+								"{{service_id}}",
+								"variants"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Variants: Update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Express\",\n  \"price\": 10000,\n  \"min_qty\": 1,\n  \"duration\": 12\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/service-variants/{{variant_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"service-variants",
+								"{{variant_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Perfumes: List",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/perfumes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"perfumes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Perfumes: Create",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 201', function () { pm.response.to.have.status(201); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Molto\",\n  \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/perfumes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"perfumes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Perfumes: Update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Rose\",\n  \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/perfumes/{{perfume_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"perfumes",
+								"{{perfume_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Discounts: List",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/discounts",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"discounts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Discounts: Create",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 201', function () { pm.response.to.have.status(201); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Diskon Member\",\n  \"type\": \"percent\",\n  \"value\": 10,\n  \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/discounts",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"discounts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Discounts: Update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Diskon Member Updated\",\n  \"type\": \"percentage\",\n  \"value\": 15,\n  \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/discounts/{{discount_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"discounts",
+								"{{discount_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{token}}",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"name": "Orders",
+			"item": [
+				{
+					"name": "List Orders by Tab",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/orders?tab=antrian",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"orders"
+							],
+							"query": [
+								{
+									"key": "tab",
+									"value": "antrian"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Orders by Search",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/orders/search?q=JL-2509250009",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"orders",
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "JL-2509250009"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Order",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 201', function () { pm.response.to.have.status(201); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });",
+									"if (json.data && json.data.id) { pm.environment.set('order_id', json.data.id); }"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"customer_name\": \"Budi\",\n  \"customer_phone\": \"08123456789\",\n  \"items\": [\n    {\n      \"service_id\": 1,\n      \"service_variant_id\": 1,\n      \"perfume_id\": 1,\n      \"qty\": 2\n    }\n  ],\n  \"customer_id\":1,\n  \"discount_id\": null,\n  \"note\": \"Cuci cepat\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/orders",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"orders"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Show Order",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/orders/{{order_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"orders",
+								"{{order_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Change Order Status",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"to\": \"PROSES\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/orders/{{order_id}}/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"orders",
+								"{{order_id}}",
+								"status"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Pay Order",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"payment_method_id\": {{payment_method_id}},\n  \"amount\": 20000\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/orders/{{order_id}}/pay",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"orders",
+								"{{order_id}}",
+								"pay"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Pickup Order",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"note\": \"Diambil oleh customer\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/orders/{{order_id}}/pickup",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"orders",
+								"{{order_id}}",
+								"pickup"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{token}}",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"name": "Dashboard",
+			"item": [
+				{
+					"name": "Summary",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/dashboard/summary",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"dashboard",
+								"summary"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "daily report",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/dashboard/summary",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"dashboard",
+								"summary"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "daily report financial sum",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/dashboard/summary",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"dashboard",
+								"summary"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "daily report revenue sum",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/dashboard/summary",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"dashboard",
+								"summary"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "daily report losprofit sum",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/dashboard/summary",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"dashboard",
+								"summary"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "daily report customer sum",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/dashboard/summary",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"dashboard",
+								"summary"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "daily report trx",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"var json = pm.response.json();",
+									"pm.test('Envelope success', function () { pm.expect(json.success).to.eql(true); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/dashboard/summary",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"dashboard",
+								"summary"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{token}}",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"name": "Customer",
+			"item": [
+				{
+					"name": "List Customers",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/customers?per_page=15&search=&is_active=true",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"customers"
+							],
+							"query": [
+								{
+									"key": "per_page",
+									"value": "15",
+									"description": "Number of items per page"
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search by name, phone, or email"
+								},
+								{
+									"key": "is_active",
+									"value": "true",
+									"description": "Filter by active status"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Customer",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set('customer_id', response.data.id);",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Rozak\",\n    \"phone\": \"081234567890\",\n    \"email\": \"ozak@example.com\",\n    \"address\": \"Jl. Merdeka No. 123, Jakarta\",\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/customers",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"customers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Customer Details",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/customers/{{customer_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"customers",
+								"{{customer_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Customer",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Dr Rozak\",\n    \"phone\": \"081234567890\",\n    \"email\": \"john.doe.updated@example.com\",\n    \"address\": \"Jl. Merdeka No. 456, Jakarta\",\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/customers/{{customer_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"customers",
+								"{{customer_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search Customers",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/outlets/{{outlet_id}}/customers?search=john&per_page=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"outlets",
+								"{{outlet_id}}",
+								"customers"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "john",
+									"description": "Search by name, phone, or email"
+								},
+								{
+									"key": "per_page",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "customer_id",
+			"value": ""
+		}
+	]
+}
